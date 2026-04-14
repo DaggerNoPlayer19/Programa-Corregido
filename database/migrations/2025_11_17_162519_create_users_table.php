@@ -19,9 +19,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->unsignedBigInteger('rol_id')->nullable(); // Campo para la foreign key
+            $table->unsignedBigInteger('rol_id')->nullable(); 
             $table->rememberToken();
             $table->timestamps();
+            
+            // <-- Aquí agregamos el softDeletes correctamente
+            $table->softDeletes(); 
 
             // Definir la foreign key
             $table->foreign('rol_id')
